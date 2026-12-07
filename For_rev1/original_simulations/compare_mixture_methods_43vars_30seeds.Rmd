@@ -15,6 +15,17 @@ output:
     df_print: paged
 ---
 
+**Reproducibility note (tied exposure scores).** Some PFAS concentrations in
+this simulation are floored at 0.01. When quartile boundaries coincided,
+earlier sglwqs versions scored training values by rank but applied distinct
+cutpoints to validation values. The fix saves and reapplies the training rule;
+it does not change training scores, selection frequencies or fitted weights.
+Replaying all 120 original splits with the archived weights reproduced the old
+validation GLMs. With corrected scores, 10 of 712 estimable group-direction
+results crossed the exploratory p = 0.05 threshold. This concerns this
+notebook's validation summaries, not a published 43-exposure results table.
+To regenerate them, use the corrected package and rebuild without old caches.
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
   echo = TRUE,
